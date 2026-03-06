@@ -24,7 +24,6 @@ function RootLayoutNav() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="onboarding" options={{ headerShown: false, animation: "fade" }} />
-      <Stack.Screen name="pin" options={{ headerShown: false, animation: "slide_from_bottom" }} />
     </Stack>
   );
 }

@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from "react";
-import { View, StyleSheet, Dimensions } from "react-native";
+import React, { useEffect } from "react";
+import { View, StyleSheet } from "react-native";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
+  withSpring,
   withRepeat,
   withSequence,
   withDelay,
@@ -13,8 +14,6 @@ import Animated, {
 } from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
 import COLORS from "@/constants/colors";
-
-const { width, height } = Dimensions.get("window");
 
 interface Props {
   onDone: () => void;
@@ -69,11 +68,11 @@ export function SplashLoader({ onDone }: Props) {
   useEffect(() => {
     opacity.value = withTiming(1, { duration: 300 });
 
-    heart1Scale.value = withDelay(300, withTiming(1, { duration: 600, easing: Easing.out(Easing.back(1.5)) }));
-    heart1Rotate.value = withDelay(300, withTiming(0, { duration: 600, easing: Easing.out(Easing.cubic) }));
+    heart1Scale.value = withDelay(300, withSpring(1, { damping: 12, stiffness: 120 }));
+    heart1Rotate.value = withDelay(300, withTiming(0, { duration: 600, easing: Easing.out(Easing.quad) }));
 
-    heart2Scale.value = withDelay(500, withTiming(1, { duration: 600, easing: Easing.out(Easing.back(1.5)) }));
-    heart2Rotate.value = withDelay(500, withTiming(0, { duration: 600, easing: Easing.out(Easing.cubic) }));
+    heart2Scale.value = withDelay(500, withSpring(1, { damping: 12, stiffness: 120 }));
+    heart2Rotate.value = withDelay(500, withTiming(0, { duration: 600, easing: Easing.out(Easing.quad) }));
 
     logoOpacity.value = withDelay(900, withTiming(1, { duration: 500 }));
     tagOpacity.value = withDelay(1200, withTiming(1, { duration: 500 }));
