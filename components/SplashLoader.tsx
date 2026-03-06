@@ -79,8 +79,8 @@ export function SplashLoader({ onDone }: Props) {
 
     glowScale.value = withDelay(700, withRepeat(
       withSequence(
-        withTiming(1.15, { duration: 1200, easing: Easing.inOut(Easing.sine) }),
-        withTiming(0.85, { duration: 1200, easing: Easing.inOut(Easing.sine) })
+        withTiming(1.15, { duration: 1200, easing: Easing.inOut(Easing.sin) }),
+        withTiming(0.85, { duration: 1200, easing: Easing.inOut(Easing.sin) })
       ),
       -1,
       true
@@ -88,8 +88,8 @@ export function SplashLoader({ onDone }: Props) {
 
     pulse.value = withDelay(800, withRepeat(
       withSequence(
-        withTiming(1.06, { duration: 900, easing: Easing.inOut(Easing.sine) }),
-        withTiming(0.96, { duration: 900, easing: Easing.inOut(Easing.sine) })
+        withTiming(1.06, { duration: 900, easing: Easing.inOut(Easing.sin) }),
+        withTiming(0.96, { duration: 900, easing: Easing.inOut(Easing.sin) })
       ),
       -1,
       true

@@ -142,7 +142,7 @@ export default function MemoriesScreen() {
       <Modal visible={showModal} animationType="slide" transparent onRequestClose={() => setShowModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContainer, { paddingBottom: Math.max(insets.bottom, 24) }]}>
-            <LinearGradient colors={["#111827", "#0F1A2E"]} style={StyleSheet.absoluteFill} borderRadius={24} />
+            <LinearGradient colors={["#111827", "#0F1A2E"]} style={[StyleSheet.absoluteFill, { borderRadius: 24 }]} />
 
             <View style={styles.modalHandle} />
 

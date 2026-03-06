@@ -276,7 +276,7 @@ export default function ProfileScreen() {
       <Modal visible={showEditModal} animationType="slide" transparent onRequestClose={() => setShowEditModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContainer, { paddingBottom: Math.max(insets.bottom, 24) }]}>
-            <LinearGradient colors={["#111827", "#0F1A2E"]} style={StyleSheet.absoluteFill} borderRadius={24} />
+            <LinearGradient colors={["#111827", "#0F1A2E"]} style={[StyleSheet.absoluteFill, { borderRadius: 24 }]} />
             <View style={styles.modalHandle} />
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Edit Profile</Text>
@@ -321,7 +321,7 @@ export default function ProfileScreen() {
       <Modal visible={showPairModal} animationType="slide" transparent onRequestClose={() => setShowPairModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContainer, { paddingBottom: Math.max(insets.bottom, 24) }]}>
-            <LinearGradient colors={["#111827", "#0F1A2E"]} style={StyleSheet.absoluteFill} borderRadius={24} />
+            <LinearGradient colors={["#111827", "#0F1A2E"]} style={[StyleSheet.absoluteFill, { borderRadius: 24 }]} />
             <View style={styles.modalHandle} />
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Connect Partner</Text>
@@ -392,7 +392,7 @@ export default function ProfileScreen() {
       <Modal visible={showPinModal} animationType="slide" transparent onRequestClose={() => setShowPinModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContainer, { paddingBottom: Math.max(insets.bottom, 24) }]}>
-            <LinearGradient colors={["#111827", "#0F1A2E"]} style={StyleSheet.absoluteFill} borderRadius={24} />
+            <LinearGradient colors={["#111827", "#0F1A2E"]} style={[StyleSheet.absoluteFill, { borderRadius: 24 }]} />
             <View style={styles.modalHandle} />
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Set App PIN</Text>

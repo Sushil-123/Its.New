@@ -264,7 +264,7 @@ function RelationshipStep({ relationshipStart, setRelationshipStart, onNext, onS
   return (
     <View style={styles.stepContainer}>
       <View style={styles.iconWrap}>
-        <Ionicons name="calendar-heart" size={48} color={COLORS.accent} />
+        <Ionicons name="calendar" size={48} color={COLORS.accent} />
       </View>
       <Text style={styles.stepTitle}>Your Story</Text>
       <Text style={styles.stepSubtitle}>When did your relationship begin?</Text>
