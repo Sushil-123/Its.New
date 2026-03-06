@@ -1,0 +1,273 @@
+Act as a senior mobile software architect and full-stack developer.
+
+Design and generate a production-level architecture and starter implementation for a private couple messaging mobile application designed specifically for long-distance relationships.
+
+The application will be distributed as an APK file and must prioritize privacy, security, offline capability, and real-time communication.
+
+The system should follow a local-first architecture where most data is stored locally on the device and synchronized between partners through encrypted communication.
+
+The backend should be minimal and act only as a relay service for encrypted messages and synchronization.
+
+---
+
+TECHNOLOGY STACK
+
+Mobile App
+Use Flutter for cross-platform development.
+
+Local Database
+Use SQLite for structured local data storage.
+
+Realtime Communication
+Use WebSockets with Socket.IO for instant messaging.
+
+Backend Server
+Use Node.js with Express to implement a minimal relay server.
+
+Encryption
+Implement end-to-end encryption using AES for message content and public/private key exchange using elliptic curve cryptography.
+
+Media Storage
+Store photos and voice recordings in secure device storage and only save file paths in the database.
+
+---
+
+APP CONCEPT
+
+The application is a private digital space for two partners in a relationship.
+It combines real-time messaging, shared memories, partner profiles, relationship tracking, and personal emotional features.
+
+Only two users should exist in a relationship space.
+
+---
+
+PARTNER PAIRING SYSTEM
+
+The application must support a secure partner pairing system.
+
+Each user receives a unique user ID when installing the app.
+
+User A generates a couple invite code.
+
+User B enters the invite code.
+
+Both users become permanently paired and assigned a unique Couple_ID.
+
+All data such as messages, memories, and media should be associated with the Couple_ID.
+
+---
+
+REINSTALL RECOVERY
+
+If a user deletes the app and installs it again:
+
+They should be able to rejoin using their previous user ID or recovery code.
+
+The partner relationship should automatically restore.
+
+Once reconnected, both devices should automatically synchronize their data again.
+
+---
+
+PRIVATE CHAT SYSTEM
+
+Implement a modern real-time messaging system.
+
+Features:
+
+Text messages
+Image messages
+Voice messages
+Message timestamps
+Delivered and read indicators
+Emoji reactions
+Typing indicators
+Message editing and deletion
+
+Messages should be saved locally first and then synchronized through the server.
+
+Offline messages must automatically send when internet becomes available.
+
+---
+
+MEDIA VIEWING EXPERIENCE
+
+The chat interface must support modern media viewing similar to messaging apps.
+
+Inside chat:
+
+Images and videos appear as preview thumbnails inside chat bubbles.
+
+When tapped, media must open in a dedicated full-screen viewer.
+
+Full-screen viewer requirements:
+
+• immersive full-screen display
+• dark background
+• swipe left or right to navigate between images
+• pinch-to-zoom for images
+• double-tap zoom
+• smooth open/close animations
+• swipe down to close
+
+---
+
+MEDIA GALLERY
+
+Each conversation should include a "Shared Media" section.
+
+Features:
+
+Grid gallery layout
+Tap to open media full screen
+Fast scrolling
+Lazy loading for performance
+
+---
+
+PARTNER PROFILE SYSTEM
+
+Each user can create a personal profile visible to their partner.
+
+Profile fields:
+
+Name
+Nickname
+Profile photo
+Birthday
+Relationship start date
+Short bio or love message
+Favorite things
+Mood status
+
+Changes to profile information must automatically sync with the partner.
+
+---
+
+RELATIONSHIP TRACKER
+
+Provide relationship information such as:
+
+Days since relationship started
+Countdown until next meeting
+Anniversary reminders
+
+---
+
+MEMORIES SYSTEM
+
+Allow partners to save shared memories.
+
+Each memory can include:
+
+Photo
+Voice recording
+Text note
+Date
+
+Display memories in a timeline format.
+
+---
+
+FUTURE MESSAGE FEATURE
+
+Allow users to schedule messages that unlock at a specific date.
+
+Example:
+
+Open on Valentine’s Day
+Open on birthday
+Open on anniversary
+
+---
+
+MOOD SHARING
+
+Each partner can share their daily mood.
+
+Examples:
+
+Happy
+Sad
+Tired
+Excited
+In love
+
+Mood history should be visible to both partners.
+
+---
+
+SECURITY FEATURES
+
+Implement strong privacy features.
+
+App lock using PIN or biometric authentication.
+
+Encrypted local database.
+
+End-to-end encrypted messaging.
+
+Prevent screenshots on sensitive screens.
+
+Hidden mode for privacy.
+
+Media should remain inside the app’s private storage unless exported.
+
+---
+
+DATABASE DESIGN
+
+Design database tables for:
+
+users
+partners
+profiles
+messages
+media
+reactions
+memories
+scheduled_messages
+moods
+
+---
+
+SYSTEM ARCHITECTURE
+
+Explain the complete architecture including:
+
+Mobile application structure
+Local database system
+Encryption flow
+WebSocket messaging flow
+Server relay system
+Synchronization mechanism
+
+---
+
+OUTPUT REQUIREMENTS
+
+Generate:
+
+Full project folder structure
+
+Flutter project setup
+
+Database schema
+
+Flutter UI structure
+
+Chat screen implementation
+
+Media viewer implementation
+
+WebSocket connection logic
+
+Message send and receive flow
+
+Encryption implementation example
+
+Minimal Node.js relay server implementation
+
+Instructions for building the APK
+
+Focus on clean architecture, maintainable code, and strong security.
