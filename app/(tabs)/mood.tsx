@@ -21,7 +21,6 @@ import Animated, {
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import COLORS from "@/constants/colors";
 import { useApp, Mood, MoodEntry } from "@/context/AppContext";
 
 const MOODS: { key: Mood; label: string; icon: string; color: string }[] = [
@@ -38,7 +37,7 @@ function getMoodConfig(mood: Mood) {
   return MOODS.find((m) => m.key === mood) || MOODS[0];
 }
 
-function MoodButton({ mood, selected, onPress }: { mood: typeof MOODS[0]; selected: boolean; onPress: () => void }) {
+function MoodButton({ mood, selected, onPress, COLORS, styles }: { mood: typeof MOODS[0]; selected: boolean; onPress: () => void; COLORS: any; styles: any }) {
   const scale = useSharedValue(1);
   const s = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
@@ -64,7 +63,7 @@ function MoodButton({ mood, selected, onPress }: { mood: typeof MOODS[0]; select
   );
 }
 
-function MoodHistoryItem({ entry }: { entry: MoodEntry }) {
+function MoodHistoryItem({ entry, COLORS, styles }: { entry: MoodEntry; COLORS: any; styles: any }) {
   const config = getMoodConfig(entry.mood);
   const date = new Date(entry.timestamp);
   const time = date.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -85,7 +84,7 @@ function MoodHistoryItem({ entry }: { entry: MoodEntry }) {
 
 export default function MoodScreen() {
   const insets = useSafeAreaInsets();
-  const { state, setMood, getMyCurrentMood, getPartnerCurrentMood } = useApp();
+  const { state, COLORS, setMood, getMyCurrentMood, getPartnerCurrentMood } = useApp();
   const [showModal, setShowModal] = useState(false);
   const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
   const [note, setNote] = useState("");
@@ -107,9 +106,11 @@ export default function MoodScreen() {
 
   const myHistory = state.moods.filter((m) => m.userId === state.userId).slice(0, 20);
 
+  const styles = getStyles(COLORS);
+
   return (
     <View style={[styles.container, { paddingTop: topPadding }]}>
-      <LinearGradient colors={["#0A0E1A", "#0D1525"]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={state.theme === 'dark' ? ["#0A0E1A", "#0D1525"] : ["#F5F7FA", "#E5E7EB"]} style={StyleSheet.absoluteFill} />
 
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Mood</Text>
@@ -119,7 +120,7 @@ export default function MoodScreen() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[styles.scroll, { paddingBottom: bottomPadding + 16 }]}>
         <View style={styles.moodCards}>
           <View style={styles.moodCard}>
-            <LinearGradient colors={["#111827", "#0F1A2E"]} style={styles.moodCardInner}>
+            <LinearGradient colors={state.theme === 'dark' ? ["#111827", "#0F1A2E"] : ["#FFFFFF", "#F3F4F6"]} style={styles.moodCardInner}>
               <View style={styles.moodCardHeader}>
                 <Ionicons name="person" size={14} color={COLORS.accent} />
                 <Text style={styles.moodCardLabel}>You</Text>
@@ -147,7 +148,7 @@ export default function MoodScreen() {
           </View>
 
           <View style={styles.moodCard}>
-            <LinearGradient colors={["#111827", "#0F1A2E"]} style={styles.moodCardInner}>
+            <LinearGradient colors={state.theme === 'dark' ? ["#111827", "#0F1A2E"] : ["#FFFFFF", "#F3F4F6"]} style={styles.moodCardInner}>
               <View style={styles.moodCardHeader}>
                 <Ionicons name="heart" size={14} color={COLORS.accentSoft} />
                 <Text style={styles.moodCardLabel}>{state.partnerProfile?.nickname || "Partner"}</Text>
@@ -175,7 +176,7 @@ export default function MoodScreen() {
           <View style={styles.historySection}>
             <Text style={styles.historyTitle}>Your Mood History</Text>
             {myHistory.map((entry) => (
-              <MoodHistoryItem key={entry.id} entry={entry} />
+              <MoodHistoryItem key={entry.id} entry={entry} COLORS={COLORS} styles={styles} />
             ))}
           </View>
         )}
@@ -184,7 +185,7 @@ export default function MoodScreen() {
       <Modal visible={showModal} animationType="slide" transparent onRequestClose={() => setShowModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContainer, { paddingBottom: Math.max(insets.bottom, 24) }]}>
-            <LinearGradient colors={["#111827", "#0F1A2E"]} style={StyleSheet.absoluteFill} borderRadius={24} />
+            <LinearGradient colors={state.theme === 'dark' ? ["#111827", "#0F1A2E"] : ["#FFFFFF", "#F3F4F6"]} style={[StyleSheet.absoluteFill, { borderRadius: 24 }]} />
 
             <View style={styles.modalHandle} />
             <View style={styles.modalHeader}>
@@ -202,6 +203,8 @@ export default function MoodScreen() {
                     mood={mood}
                     selected={selectedMood === mood.key}
                     onPress={() => setSelectedMood(mood.key)}
+                    COLORS={COLORS}
+                    styles={styles}
                   />
                 ))}
               </View>
@@ -241,7 +244,7 @@ export default function MoodScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (COLORS: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
   header: {
     paddingHorizontal: 20,

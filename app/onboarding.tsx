@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -6,7 +6,6 @@ import {
   TextInput,
   Pressable,
   ScrollView,
-  Dimensions,
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
@@ -17,8 +16,8 @@ import Animated, {
   useAnimatedStyle,
   withTiming,
   withSpring,
-  interpolate,
   Easing,
+  runOnJS,
 } from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
@@ -26,10 +25,7 @@ import * as Haptics from "expo-haptics";
 import COLORS from "@/constants/colors";
 import { useApp } from "@/context/AppContext";
 
-const { width } = Dimensions.get("window");
-
-const STEPS = ["welcome", "profile", "relationship", "invite", "done"] as const;
-type Step = typeof STEPS[number];
+type Step = "welcome" | "profile" | "relationship" | "invite" | "done";
 
 export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
@@ -53,8 +49,13 @@ export default function OnboardingScreen() {
   const goNext = (nextStep: Step) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     fadeIn.value = withTiming(0, { duration: 200 }, () => {
+      // this callback runs on the UI/worklet thread, so any JS
+      // functions we call must be sent back to the JS context via
+      // `runOnJS`.  Passing `setStep` directly makes Reanimated
+      // serialize it into an object, which results in the runtime
+      // error you saw when the worklet tried to execute it.
       slideX.value = -50;
-      setStep(nextStep);
+      runOnJS(setStep)(nextStep);
       slideX.value = withTiming(0, { duration: 300, easing: Easing.out(Easing.cubic) });
       fadeIn.value = withTiming(1, { duration: 300 });
     });
@@ -169,7 +170,7 @@ function WelcomeStep({ onNext }: { onNext: () => void }) {
   const entryOpacity = useSharedValue(0);
   React.useEffect(() => {
     entryOpacity.value = withTiming(1, { duration: 800 });
-  }, []);
+  }, [entryOpacity]);
   const entryStyle = useAnimatedStyle(() => ({ opacity: entryOpacity.value }));
 
   return (
@@ -320,7 +321,7 @@ function InviteStep({ pairMode, generatedCode, inviteCode, setInviteCode, error,
             <Ionicons name="key" size={28} color={COLORS.accentSoft} />
             <View style={styles.optionText}>
               <Text style={styles.optionTitle}>Enter Code</Text>
-              <Text style={styles.optionDesc}>Use your partner's invite code</Text>
+              <Text style={styles.optionDesc}>Use your partner&apos;s invite code</Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color={COLORS.textMuted} />
           </Pressable>
@@ -350,7 +351,7 @@ function InviteStep({ pairMode, generatedCode, inviteCode, setInviteCode, error,
       {pairMode === "enter" && (
         <>
           <View style={styles.fieldGroup}>
-            <Text style={styles.label}>Partner's Code</Text>
+            <Text style={styles.label}>Partner&apos;s Code</Text>
             <TextInput
               style={[styles.input, styles.codeInput]}
               value={inviteCode}
@@ -381,7 +382,7 @@ function DoneStep({ isPaired, partnerName, onFinish }: any) {
   React.useEffect(() => {
     scale.value = withSpring(1, { damping: 12 });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-  }, []);
+  }, [scale]);
   const doneStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
   return (

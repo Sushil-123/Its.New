@@ -20,17 +20,16 @@ import Animated, {
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import COLORS from "@/constants/colors";
 import { useApp, Memory } from "@/context/AppContext";
 
-function MemoryCard({ memory, onDelete }: { memory: Memory; onDelete: () => void }) {
+function MemoryCard({ memory, onDelete, COLORS, styles, theme }: { memory: Memory; onDelete: () => void; COLORS: any; styles: any; theme: 'dark' | 'light' }) {
   const date = new Date(memory.date);
   const formattedDate = date.toLocaleDateString([], { year: "numeric", month: "long", day: "numeric" });
 
   return (
     <Animated.View entering={FadeInDown.duration(350).springify()} style={styles.memoryCard}>
       <LinearGradient
-        colors={["#111827", "#0F1A2E"]}
+        colors={theme === 'dark' ? ["#111827", "#0F1A2E"] : ["#FFFFFF", "#F3F4F6"]}
         style={styles.memoryCardInner}
       >
         <View style={styles.memoryHeader}>
@@ -61,7 +60,7 @@ function MemoryCard({ memory, onDelete }: { memory: Memory; onDelete: () => void
 
 export default function MemoriesScreen() {
   const insets = useSafeAreaInsets();
-  const { state, addMemory, deleteMemory } = useApp();
+  const { state, COLORS, addMemory, deleteMemory } = useApp();
   const [showModal, setShowModal] = useState(false);
   const [title, setTitle] = useState("");
   const [note, setNote] = useState("");
@@ -69,6 +68,8 @@ export default function MemoriesScreen() {
 
   const topPadding = Platform.OS === "web" ? Math.max(insets.top, 67) : insets.top;
   const bottomPadding = Platform.OS === "web" ? 34 : insets.bottom;
+
+  const styles = getStyles(COLORS);
 
   const handleAdd = () => {
     if (!title.trim()) return;
@@ -86,7 +87,7 @@ export default function MemoriesScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: topPadding }]}>
-      <LinearGradient colors={["#0A0E1A", "#0D1525"]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={state.theme === 'dark' ? ["#0A0E1A", "#0D1525"] : ["#F5F7FA", "#E5E7EB"]} style={StyleSheet.absoluteFill} />
 
       <View style={styles.header}>
         <View>
@@ -132,6 +133,9 @@ export default function MemoriesScreen() {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                 deleteMemory(item.id);
               }}
+              COLORS={COLORS}
+              styles={styles}
+              theme={state.theme}
             />
           )}
           contentContainerStyle={[styles.list, { paddingBottom: bottomPadding + 16 }]}
@@ -142,7 +146,7 @@ export default function MemoriesScreen() {
       <Modal visible={showModal} animationType="slide" transparent onRequestClose={() => setShowModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContainer, { paddingBottom: Math.max(insets.bottom, 24) }]}>
-            <LinearGradient colors={["#111827", "#0F1A2E"]} style={[StyleSheet.absoluteFill, { borderRadius: 24 }]} />
+            <LinearGradient colors={state.theme === 'dark' ? ["#111827", "#0F1A2E"] : ["#FFFFFF", "#F3F4F6"]} style={[StyleSheet.absoluteFill, { borderRadius: 24 }]} />
 
             <View style={styles.modalHandle} />
 
@@ -216,7 +220,7 @@ export default function MemoriesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (COLORS: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
   header: {
     flexDirection: "row",
